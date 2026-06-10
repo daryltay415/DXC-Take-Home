@@ -4,6 +4,10 @@ import java.util.HashMap;
 import java.util.Map;
 import static java.util.Map.entry;
 
+/**
+ * The BaseEncoder class is an abstract class that holds the mapping keys and values of the characters to numbers for cipher
+ * it also holds the base methods for encoding and decoding
+ */
 abstract class BaseEncoder {
     Map<Character,Integer> keyToValueMap = new HashMap<>(Map.ofEntries(
         entry('A',0),

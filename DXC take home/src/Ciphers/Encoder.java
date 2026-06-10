@@ -1,5 +1,7 @@
 package src.Ciphers;
-
+/**
+ * The Encoder class is a class that encodes and decodes text based on a offset character
+ */
 public class Encoder extends BaseEncoder{
     
     private char offsetChar;
@@ -12,13 +14,14 @@ public class Encoder extends BaseEncoder{
     public String encode(String plainText){
         String encodedText = "";
         StringBuilder sb = new StringBuilder();
-        sb.append(offsetChar);
+        sb.append(offsetChar); // Sets the offset character into the encoded string
         for(int i = 0; i<plainText.length();i++){
             Character charToEncode =  plainText.charAt(i);
+            // checks if the character is in the reference table before encoding
             if(keyToValueMap.containsKey(charToEncode)){
-                Integer intKeyOfChar = keyToValueMap.get(charToEncode) - this.offset;
-                if(intKeyOfChar < 0){intKeyOfChar+=44;}
-                Character encodedChar = ValueToKeyMap.get(intKeyOfChar);
+                Integer intKeyOfChar = keyToValueMap.get(charToEncode) - this.offset; // get the integer value of the encoded character
+                if(intKeyOfChar < 0){intKeyOfChar+=44;} // Checks if the value is out of bounds
+                Character encodedChar = ValueToKeyMap.get(intKeyOfChar); // Gets the encoded character based on the integer value
                 sb.append(encodedChar);
             }
             else{
@@ -35,10 +38,11 @@ public class Encoder extends BaseEncoder{
         StringBuilder sb = new StringBuilder();
         for(int i = 1; i<encodedText.length();i++){
             Character charToDecode =  encodedText.charAt(i);
+            // checks if the character is in the reference table before decoding
             if(keyToValueMap.containsKey(charToDecode)){
-                Integer intKeyOfChar = keyToValueMap.get(charToDecode) + this.offset;
-                if(intKeyOfChar > 43){intKeyOfChar-=44;}
-                Character decodedChar = ValueToKeyMap.get(intKeyOfChar);
+                Integer intKeyOfChar = keyToValueMap.get(charToDecode) + this.offset; // get the integer value of the decoded character
+                if(intKeyOfChar > 43){intKeyOfChar-=44;} // Checks if the value is out of bounds
+                Character decodedChar = ValueToKeyMap.get(intKeyOfChar); // Gets the decoded character based on the integer value
                 sb.append(decodedChar);
             }
             else{
